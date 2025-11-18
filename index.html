@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Simple Sequence</title>
+<style>
+  body,html{margin:0;padding:0;height:100%;overflow:hidden;}
+  body{background:#001A33;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+
+  /* Gold Cross */
+  .cross{
+    width:120px;height:120px;
+  }
+
+  /* Button */
+  #clickBtn{
+    margin-top:24px;
+    padding:12px 20px;
+    font-size:18px;font-weight:700;
+    border:none;border-radius:10px;
+    background:linear-gradient(180deg,#D9A94B,#b98b2e);
+    color:#1b1205;cursor:pointer;
+  }
+
+  /* Moon */
+  #moon{
+    position:absolute;
+    top:30px;left:30px;
+    width:110px;height:110px;border-radius:50%;
+    background:radial-gradient(circle,#fff7d6,#eadaaf);
+    box-shadow:0 0 25px rgba(255,240,200,0.4);
+    opacity:0;transition:opacity 1.2s ease;
+  }
+</style>
+</head>
+<body>
+
+<!-- GOLD CROSS -->
+<svg class="cross" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="gold" x1="0" x2="1">
+      <stop offset="0" stop-color="#FFF3C6" />
+      <stop offset="1" stop-color="#D9A94B" />
+    </linearGradient>
+  </defs>
+  <g fill="url(#gold)">
+    <path d="M45 5h10v40h40v10H55v40H45V55H5V45h40z" />
+  </g>
+</svg>
+
+<button id="clickBtn">Click</button>
+
+<div id="moon"></div>
+
+<script>
+  const btn = document.getElementById('clickBtn');
+  const moon = document.getElementById('moon');
+
+  btn.addEventListener('click', ()=>{
+    btn.style.display = 'none';
+    moon.style.opacity = 1;
+  });
+</script>
+
+</body>
+</html>
